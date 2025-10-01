@@ -1,0 +1,17 @@
+{
+  "body": "{\"query\": \"¿Cuáles son las obligaciones fiscales de una persona física con actividad empresarial en el régimen RESICO?\"}",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "httpMethod": "POST",
+  "path": "/chat",
+  "queryStringParameters": null,
+  "pathParameters": null,
+  "requestContext": {
+    "accountId": "123456789012",
+    "apiId": "test-api",
+    "httpMethod": "POST",
+    "requestId": "test-request",
+    "stage": "test"
+  }
+}

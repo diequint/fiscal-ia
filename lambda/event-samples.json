@@ -1,0 +1,55 @@
+{
+  "consulta_resico": {
+    "body": "{\"query\": \"¿Cuáles son las obligaciones fiscales de una persona física con actividad empresarial en el régimen RESICO?\"}",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "httpMethod": "POST",
+    "path": "/chat"
+  },
+  
+  "consulta_iva": {
+    "body": "{\"query\": \"¿Cómo se calcula el IVA en una factura de servicios profesionales?\"}",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "httpMethod": "POST",
+    "path": "/chat"
+  },
+  
+  "consulta_cfdi": {
+    "body": "{\"query\": \"¿Qué requisitos debe cumplir un CFDI para ser válido ante el SAT?\"}",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "httpMethod": "POST",
+    "path": "/chat"
+  },
+  
+  "consulta_deducciones": {
+    "body": "{\"query\": \"¿Qué gastos son deducibles para una persona física con actividad empresarial?\"}",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "httpMethod": "POST",
+    "path": "/chat"
+  },
+  
+  "consulta_declaracion_anual": {
+    "body": "{\"query\": \"¿Cuándo debo presentar mi declaración anual como persona física y qué documentos necesito?\"}",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "httpMethod": "POST",
+    "path": "/chat"
+  },
+  
+  "consulta_con_rfc": {
+    "body": "{\"query\": \"Mi RFC es XAXX010101000 y quiero saber si puedo cambiar de régimen fiscal\"}",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "httpMethod": "POST",
+    "path": "/chat"
+  }
+}

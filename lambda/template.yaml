@@ -1,0 +1,77 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Lambda (Python 3.12) que consulta Amazon Bedrock Knowledge Base (RAG) vía bedrock-agent-runtime.retrieve_and_generate
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 20
+    MemorySize: 1024
+    Tracing: Active
+    Architectures: [x86_64]
+    Environment:
+      Variables:
+        BEDROCK_REGION: us-east-1
+        KNOWLEDGE_BASE_ID: !Ref KnowledgeBaseIdParam
+        BEDROCK_MODEL_ID: !Ref BedrockModelIdParam
+    LoggingConfig:
+      LogFormat: JSON
+
+Parameters:
+  KnowledgeBaseIdParam:
+    Type: String
+    Default: PB7Y1GFPEC
+    Description: ID de la Bedrock Knowledge Base (vector store)
+  BedrockModelIdParam:
+    Type: String
+    Default: anthropic.claude-3-5-sonnet-20240620-v1:0
+    Description: Model ID de Bedrock para generación (ej. anthropic.claude-3-5-sonnet-20240620-v1:0)
+
+Resources:
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowHeaders: ["content-type"]
+        AllowMethods: ["POST", "OPTIONS"]
+
+  ChatbotFiscalFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: chatbot-fiscal-mexico
+      Description: "Chatbot fiscal mexicano con RAG usando Bedrock Knowledge Base"
+      CodeUri: ./ # apunta a tu repo raíz (src/app.py incluido)
+      Handler: src/app.handler
+      Policies:
+        - CloudWatchLogsFullAccess
+        - Statement:
+            - Sid: BedrockAccess
+              Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+                - bedrock:Retrieve
+                - bedrock:RetrieveAndGenerate
+              Resource: "*"
+      Events:
+        PostQuery:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /chat
+            Method: POST
+
+Outputs:
+  FunctionName:
+    Value: !Ref ChatbotFiscalFunction
+    Description: Nombre de la función Lambda del chatbot fiscal
+  ApiEndpoint:
+    Value: !Sub "https://${Api}.execute-api.us-east-1.amazonaws.com/chat"
+    Description: Endpoint para consultas fiscales (POST /chat)
+  KnowledgeBaseId:
+    Value: !Ref KnowledgeBaseIdParam
+    Description: ID del Knowledge Base configurado
+  BedrockModel:
+    Value: !Ref BedrockModelIdParam
+    Description: Modelo de Bedrock utilizado
